@@ -30,8 +30,11 @@ Safety rules in `docs/ARCHITECTURE.md` always apply. Evidence over assumption: n
 6. Ask architecture: Commerce events, request/response, cron/scheduled, Admin UI, storefront integration, or a combination (see `app-builder-architecture`).
 7. Ask where configuration lives: Commerce Admin UI, or Business Configuration in App Management (see `commerce-configuration`).
 8. Present the design and wait for approval, then generate using the `app-generation` skill and the common framework (`common-framework`).
-9. Generate tests, `env.dist`, docs and CI config (`templates/ci/`).
-10. Run validation (install, lint, tests, `npm audit --omit=dev`) and report real results; mark anything not run as NOT RUN.
+9. Generate `env.dist`, docs and CI config (`templates/ci/`; written, not executed). Include the framework's unit tests that ship with the copied lib files; do not write extra test suites unless the user asks.
+10. Validation = `npm test` only (the project's basic suite). Report the real result, or NOT RUN if there is no test script.
+
+### Quality checks are opt-in
+Never run these by default; run one only when the user's prompt asks for it: API testing (`api-testing`), VAPT/security audit (`vapt-testing`), Exchange readiness (`marketplace-readiness`), `commerce-review`, full QA/E2E/performance/a11y (`qa-automation`), `npm audit`, lint or type-check sweeps, secret/dependency scans. At the end, you may offer them in one line; do not start them.
 
 ## Existing application
 1. Get the project path (arguments, auto-detected cwd, or plain-chat question), then run `${CLAUDE_PLUGIN_ROOT}/scripts/project-discovery/discover.sh <project>`; read the real config.

@@ -11,6 +11,6 @@ Precondition: the user approved a design (architecture profile, config placement
 1. Inspect the cloned starter kit (module system, Node version, existing lib/, tests, lint).
 2. Copy/adapt only the framework pieces needed from `${CLAUDE_PLUGIN_ROOT}/templates/app-builder/lib/` (see `common-framework`), converting to the project's module style. Include `association.js` + refresh action + install step whenever the app resolves a Commerce instance.
 3. Generate actions per the chosen profile; set `require-adobe-auth` deliberately for each; no `Access-Control-*` headers; JSON errors via `errors.js`.
-4. Generate unit tests alongside each action/lib; port framework tests that apply.
+4. Port the framework tests that apply to the copied lib files. Do not write additional test suites unless the user asks.
 5. Write `env.dist` (names, no values), README (setup, config, operation, troubleshooting, uninstall), CHANGELOG, and CI from `${CLAUDE_PLUGIN_ROOT}/templates/ci/`.
-6. Do not deploy, commit or provision. Report what was generated and what validation actually ran.
+6. Do not deploy, commit or provision. Validation is `npm test` only; QA, API, VAPT, audit and scans are opt-in (user must ask). Report what was generated and what actually ran.

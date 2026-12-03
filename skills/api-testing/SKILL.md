@@ -6,6 +6,8 @@ disable-model-invocation: true
 
 # API testing
 
+**Opt-in only.** Run this only when the user's prompt explicitly asks for it. Never as a default step of generation, audit or review; the default check is `npm test`.
+
 Follow playbook §7 (`${CLAUDE_PLUGIN_ROOT}/skills/qa-automation/references/playbook.md`): inventory and contract (§7.1), functional (§7.2), authorization (§7.3), security matrix (§7.4), contract/property testing (§7.5).
 
 - Derive the API inventory from code (`ext.config.yaml`, action sources), not from docs.

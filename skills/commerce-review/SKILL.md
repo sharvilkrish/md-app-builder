@@ -2,6 +2,7 @@
 name: commerce-review
 description: Use when validating an App Builder app before submitting to Adobe Exchange, or when the user mentions Adobe Commerce app compliance, extension review, marketplace submission, or Adobe Exchange listing. Checks security requirements, project structure, documentation completeness, and dependency health; reports MUST-have blockers and NICE-to-have recommendations and walks through each finding interactively.
 license: Apache-2.0
+disable-model-invocation: true
 ---
 
 # Self-review an App Builder app

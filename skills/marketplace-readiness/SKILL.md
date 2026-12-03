@@ -6,6 +6,8 @@ disable-model-invocation: true
 
 # Marketplace readiness
 
+**Opt-in only.** Run this only when the user's prompt explicitly asks for it. When asked, keep the audit read-only and run only the commands the checklist needs (e.g. `npm audit` only if the user wants item H verified).
+
 ## How to ask (applies to every question in this skill)
 - **Arguments first:** read `$ARGUMENTS` (e.g. `/path/to/app audit`) and skip any question it already answers.
 - **Auto-detect first:** if the current directory contains `app.config.yaml`, propose it ("Found an App Builder app at <path>. Use it?") as a yes/no choice instead of asking for a path.
