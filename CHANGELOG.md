@@ -1,0 +1,10 @@
+# Changelog
+
+## 1.0.0
+- Foundation: manifest, entry skills, alias installer, docs, structure validator.
+- Knowledge skills and agents; `commerce-review` copied from the team's personal skill.
+- Common framework templates (JS + Jest): association cache recovery, logging/redaction, tracing, errors, token refresh, config, auth.
+- `/md-app-builder` workflow and project discovery scripts; `/md-aio-cmd` with code-enforced read-only DB guard and AIO CLI detection/redaction.
+- QA, API testing, VAPT and Exchange readiness skills with the source playbooks split into references.
+- Narrow hooks (post-edit syntax check, pre-commit secret scan) and GitLab CI template.
+- Marketplace template in `dist-marketplace/`.

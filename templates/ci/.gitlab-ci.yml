@@ -1,0 +1,26 @@
+# Quality gates for an App Builder app (template). Pin versions/images to what your runners support.
+stages: [test, security]
+
+include:
+  - template: Security/SAST.gitlab-ci.yml
+  - template: Security/Secret-Detection.gitlab-ci.yml
+  - template: Security/Dependency-Scanning.gitlab-ci.yml
+
+unit:
+  stage: test
+  image: node:22
+  script:
+    - npm ci
+    - npm run lint --if-present
+    - npm test
+  artifacts:
+    when: always
+    paths: [coverage/, allure-results/]
+    expire_in: 1 week
+
+npm-audit:
+  stage: security
+  image: node:22
+  script:
+    - npm ci --omit=dev
+    - npm audit --omit=dev --audit-level=high

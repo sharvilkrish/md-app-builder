@@ -1,0 +1,45 @@
+# md-app-builder
+
+Internal Claude Code plugin for Adobe Commerce App Builder development, QA, security and Exchange Marketplace readiness. Distributed through a private Git repository; no paid hosting.
+
+## Responsibilities
+| Layer | Holds |
+| :-- | :-- |
+| Plugin (skills, agents, hooks) | Instructions, orchestration, checklists |
+| Common framework (`templates/`, `scripts/`) | Tested reusable code |
+| Adobe starter kit | Upstream foundation (never forked) |
+| Local project | The actual app |
+
+The plugin instructs and orchestrates; the common framework implements.
+
+## Entry points
+- `/md-app-builder:md-app-builder` — create / audit / extend / review an app
+- `/md-app-builder:md-aio-cmd` — AIO CLI and read-only DB operations
+
+Bare `/md-app-builder` and `/md-aio-cmd`: run `scripts/install-aliases.sh` once per machine.
+
+## Layout
+`.claude-plugin/` manifest · `skills/` workflows · `agents/` subagents · `hooks/` lifecycle hooks · `scripts/` executables (no `bin/`) · `templates/` generation templates · `qa/` QA and security docs · `docs/` team docs · `examples/`.
+
+## Develop
+```bash
+./scripts/validate-structure.sh
+claude plugin validate .
+claude --plugin-dir .
+```
+See `docs/INSTALLATION.md`, `docs/CONTRIBUTING.md`.
+
+
+
+## Install (team)
+```bash
+claude plugin marketplace add https://gitlab.example.com/team/md-app-builder-marketplace.git
+claude plugin install md-app-builder@company-internal --scope user
+```
+Install at **user (root) level** (`--scope user`), not per project. Manual install options (clone + local marketplace, or `--plugin-dir`): `docs/INSTALLATION.md`.
+Marketplace template: `dist-marketplace/`. Rollout steps: `docs/ROLLOUT.md`. Hooks/CI: `docs/CI-AND-HOOKS.md`.
+
+## Skills
+Entry: `md-app-builder`, `md-aio-cmd`. Knowledge: `app-builder-architecture`, `commerce-configuration`, `commerce-review`, `common-framework`, `association-cache-recovery`. Operations: `app-generation`, `aio-cli`, `database-readonly`. Quality: `qa-automation`, `api-testing`, `vapt-testing`, `marketplace-readiness`.
+
+Framework and DB-guard tests: `npm install && npm test` (dev only).

@@ -1,0 +1,27 @@
+Stale Commerce association cache (also: "association State cache not invalidated after re-association").
+ 
+Search terms for a new session: system.association, getCommerceInstance, ensureFreshAssociation, purgeStaleCache, refresh-association-cache.
+ 
+Summary note
+ 
+Symptom
+- Every Commerce call from the app (REST or GraphQL) returns 404 Not Found.
+- It starts after the app is unassociated, reinstalled, re-associated, or moved to another Commerce tenant or region.
+- Nothing is wrong in the code or config.
+ 
+Root cause
+- @adobe/aio-commerce-lib-config stores the association (key system.association) in two places:
+  - Adobe I/O Files, at system/system.association.json. This is the source of truth.
+  - Adobe I/O State, a per-region cache read first, with a one-year TTL.
+- Nothing invalidates the State cache when the app is re-associated. The library also swallows failed cache writes.
+- getCommerceInstance() therefore keeps returning the old tenant's base URL for up to a year.
+- The generated app-management/association action can't be extended, so the app has to repair the cache itself.
+ 
+Fix (first found and fixed in exit-intent-popup, then ported to delivery-checker)
+1. lib/association.ts compares the State cache in all four regions (amer, emea, apac, aus) with the Files record. purgeStaleCache() deletes entries that differ. Files is never modified, and the library refills the cache on its next read.
+2. ensureFreshAssociation() runs before the app resolves the instance, in lib/commerce-instance.ts getAssociation(). It is trusted for 30s per container and never throws.
+3. An hourly refresh-association-cache action (alarm trigger plus rule in src/commerce-backend-ui-2/ext.config.yaml) acts as a backstop.
+4. A custom installation step (scripts/refresh-association-cache.ts, registered in app.commerce.config.ts) runs on install and uninstall.
+5. Tests are in test/association.test.ts.
+ 
+Quick manual fix, no code: delete the system.association key from Adobe I/O State in each region. It refills from Files on the next read.

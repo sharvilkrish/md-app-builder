@@ -1,0 +1,21 @@
+# Hourly backstop (adapt names/paths to the app). Verify trigger/rule syntax against the installed aio CLI.
+runtimeManifest:
+  packages:
+    app:
+      actions:
+        refresh-association-cache:
+          function: actions/refresh-association-cache/index.js
+          web: 'no'
+          runtime: nodejs:22
+          annotations:
+            require-adobe-auth: false
+            final: true
+          include-ims-credentials: false
+      triggers:
+        everyHour:
+          feed: /whisk.system/alarms/interval
+          inputs: { minutes: 60 }
+      rules:
+        everyHourRule:
+          trigger: everyHour
+          action: refresh-association-cache

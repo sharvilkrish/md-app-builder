@@ -1,0 +1,27 @@
+# credentials and environment
+.env
+.env.*
+!env.dist
+.aio
+.aio.*
+*.pem
+*.key
+*.p8
+credentials*.json
+client_secret*.json
+# generated reports and test artifacts
+allure-results/
+allure-report/
+coverage/
+playwright-report/
+test-results/
+reports/
+evidence/
+*.log
+# temp and tooling
+node_modules/
+tmp/
+*.tmp
+.DS_Store
+.idea/
+.vscode/

@@ -1,0 +1,12 @@
+{
+  "name": "company-internal",
+  "description": "Internal Adobe Commerce developer tools",
+  "owner": { "name": "Sharvil" },
+  "plugins": [
+    {
+      "name": "md-app-builder",
+      "source": { "source": "url", "url": "https://gitlab.example.com/team/md-app-builder.git" },
+      "description": "Adobe Commerce App Builder development, QA and Exchange readiness toolkit"
+    }
+  ]
+}

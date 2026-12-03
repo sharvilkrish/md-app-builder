@@ -1,0 +1,8 @@
+{
+  "name": "md-app-builder-local",
+  "description": "Manual/local install of md-app-builder from a cloned checkout",
+  "owner": { "name": "Sharvil" },
+  "plugins": [
+    { "name": "md-app-builder", "source": "./", "description": "Adobe Commerce App Builder development, QA and Exchange readiness toolkit" }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "name": "md-app-builder-dev",
+  "private": true,
+  "type": "module",
+  "description": "Dev-only tooling for testing framework templates and scripts. Not shipped to app projects.",
+  "scripts": { "test": "NODE_OPTIONS=--experimental-vm-modules jest" },
+  "jest": { "testEnvironment": "node", "transform": {}, "testMatch": ["**/*.test.js"], "testPathIgnorePatterns": ["/node_modules/", "/skills/"] },
+  "devDependencies": { "jest": "^29.7.0" }
+}
