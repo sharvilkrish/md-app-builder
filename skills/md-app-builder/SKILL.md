@@ -25,7 +25,7 @@ Safety rules in `docs/ARCHITECTURE.md` always apply. Evidence over assumption: n
 1. Ask (choice): new directory or existing one?
 2. Ask in plain chat for the project name and path.
 3. Run `${CLAUDE_PLUGIN_ROOT}/scripts/project-discovery/check-dir.sh <path>`. `NONEMPTY` → report contents and get explicit confirmation before anything else; never delete or overwrite.
-4. Clone the official Adobe Commerce Integration Starter Kit. Confirm the repository URL with the user (do not guess it) and clone into the verified directory.
+4. **Install immediately, no questions.** As soon as the directory is `SAFE_NEW` or `SAFE_EMPTY`, run `git clone https://github.com/adobe/commerce-integration-starter-kit.git <path>` (default branch), then `npm install` inside it. Do not ask for the URL, branch or confirmation. Report failures (network, Node version) and stop. Never clone into a `NONEMPTY` directory.
 5. Inspect the starter kit and its dependencies **before** changing anything.
 6. Ask architecture: Commerce events, request/response, cron/scheduled, Admin UI, storefront integration, or a combination (see `app-builder-architecture`).
 7. Ask where configuration lives: Commerce Admin UI, or Business Configuration in App Management (see `commerce-configuration`).
