@@ -6,9 +6,16 @@ disable-model-invocation: true
 
 # md-aio-cmd
 
+## How to ask (applies to every question in this skill)
+- **Arguments first:** read `$ARGUMENTS` (e.g. `/path/to/app audit`) and skip any question it already answers.
+- **Auto-detect first:** if the current directory contains `app.config.yaml`, propose it ("Found an App Builder app at <path>. Use it?") as a yes/no choice instead of asking for a path.
+- **Free text goes in plain chat:** for a path, project name or feature description, write the question as a normal message, then stop and wait for the user's reply. Do NOT use AskUserQuestion for these.
+- **AskUserQuestion is for real choices only** (intent, architecture, config placement, confirmations). Never add an "Other" option: the tool already provides a typing box.
+- **Never block on "not decided yet":** continue with the steps that don't need the answer and ask again once there is something concrete to react to.
+
 Safety is enforced by scripts; instructions here are the second line of defence.
 
-1. **Project**: if the cwd is not the app (no `app.config.yaml`), ask for the path. Run `${CLAUDE_PLUGIN_ROOT}/scripts/project-discovery/discover.sh <path>`.
+1. **Project**: if the cwd is not the app (no `app.config.yaml`), ask for the path in plain chat. Run `${CLAUDE_PLUGIN_ROOT}/scripts/project-discovery/discover.sh <path>`.
 2. **AIO**: `${CLAUDE_PLUGIN_ROOT}/scripts/aio-cli/detect.sh` for version; for any command first run `detect.sh <subcommand>` to read the *installed* help. Never assume flags. Pipe all CLI output through `${CLAUDE_PLUGIN_ROOT}/scripts/aio-cli/redact.sh`.
 3. **Context**: show selected org/project/workspace only (no credentials); follow `aio-cli`.
 4. **Deploy / logs**: only commands and options present in the installed help. Say what will change before deploying.

@@ -6,6 +6,11 @@ disable-model-invocation: true
 
 # Marketplace readiness
 
+## How to ask (applies to every question in this skill)
+- **Arguments first:** read `$ARGUMENTS` (e.g. `/path/to/app audit`) and skip any question it already answers.
+- **Auto-detect first:** if the current directory contains `app.config.yaml`, propose it ("Found an App Builder app at <path>. Use it?") as a yes/no choice instead of asking for a path.
+- **Free text goes in plain chat:** if the app path is not in `$ARGUMENTS` or the cwd, ask for it as a normal message and wait. Do not use AskUserQuestion for it.
+
 Two responsibilities: **technical compliance** (auth, security, APIs, errors, caching, tenant isolation, dependencies) and **submission evidence** (video, payloads, logs, certificates, docs, maintenance plan).
 
 Run the audit using `references/exchange-audit-prompt.md` (areas A–J, Phase 1 read-only, Phase 2 after approval) and `references/checklist-22.md`. Also run `commerce-review` for Adobe's own review rules.

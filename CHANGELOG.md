@@ -8,3 +8,4 @@
 - QA, API testing, VAPT and Exchange readiness skills with the source playbooks split into references.
 - Narrow hooks (post-edit syntax check, pre-commit secret scan) and GitLab CI template.
 - Marketplace template in `dist-marketplace/`.
+- Question handling: arguments and cwd auto-detection first, free text asked in plain chat, AskUserQuestion only for real choices.
