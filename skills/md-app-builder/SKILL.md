@@ -31,7 +31,7 @@ Safety rules in `docs/ARCHITECTURE.md` always apply. Evidence over assumption: n
 7. Ask where configuration lives: Commerce Admin UI, or Business Configuration in App Management (see `commerce-configuration`).
 8. Present the design and wait for approval, then generate using the `app-generation` skill and the common framework (`common-framework`).
 9. Generate `env.dist`, docs and CI config (`templates/ci/`; written, not executed). Include the framework's unit tests that ship with the copied lib files; do not write extra test suites unless the user asks.
-10. Validation = `npm test` only (the project's basic suite). Report the real result, or NOT RUN if there is no test script.
+10. Validation = `npm test` only, run via `${CLAUDE_PLUGIN_ROOT}/scripts/validation/run-tests.sh <project>` (prints a short summary and only the failures; the full log goes to a file). Run it once at the end, not after each edit; on failure fix and re-run only the failing file. Report the real result, or NOT RUN if there is no test script.
 
 ### Quality checks are opt-in
 Never run these by default; run one only when the user's prompt asks for it: API testing (`api-testing`), VAPT/security audit (`vapt-testing`), Exchange readiness (`marketplace-readiness`), `commerce-review`, full QA/E2E/performance/a11y (`qa-automation`), `npm audit`, lint or type-check sweeps, secret/dependency scans. At the end, you may offer them in one line; do not start them.
