@@ -12,3 +12,4 @@ disable-model-invocation: true
 - Do not use commands that print credentials (e.g. dumping full config) unless redacted and necessary.
 - State-changing commands (deploy, undeploy, workspace/org/project selection, provisioning) need the user to see exactly what will run and confirm. Undeploy and DB provisioning always need explicit confirmation.
 - Never change org/project/workspace selection silently; report the current selection first.
+- **Switching workspace** (e.g. Stage <-> Production/B2B): use `${CLAUDE_PLUGIN_ROOT}/scripts/aio-cli/switch-workspace.sh <app-dir> [<workspace>] [--confirm]`. No name = status + list. A name without `--confirm` = dry run. Show the dry run, get the user's confirmation, then re-run with `--confirm`. Never deploy as part of a switch.

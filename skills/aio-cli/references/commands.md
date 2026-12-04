@@ -14,7 +14,10 @@ Legend: **R** read-only (run freely) · **W** changes state (show command, get c
 | R | `aio app info --mask` (settings in use; keep `--mask`) |
 | R | `aio app list` (components) · `aio app get-url [ACTION] [--cdn] -j` (action URLs) |
 
-Never run `aio console org|project|workspace select` silently (W). Report `aio console where` first.
+| W | `scripts/aio-cli/switch-workspace.sh <app-dir> <workspace> [--confirm]` (switch workspace: dry run first, `--confirm` backs up `.aio`/`.env`, runs `aio app use --workspace <name> --merge --no-input`, verifies) |
+| R | `scripts/aio-cli/switch-workspace.sh <app-dir>` (current selection + available workspaces) |
+
+Never run `aio console org|project|workspace select` or `aio app use` directly (W). Use `switch-workspace.sh`: it rewrites `.aio` and `AIO_runtime_*` in `.env`, so the CLI context and the app files stay in step.
 
 ## Build / deploy / logs
 | | Command |

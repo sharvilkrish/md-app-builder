@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased
+- `/md-aio-cmd` can switch an app between Console workspaces (e.g. Stage/B2B/Production) via `scripts/aio-cli/switch-workspace.sh`: status/list, dry run, confirmed switch with `.aio`/`.env` backup and verification.
+
 ## 1.0.0
 - Foundation: manifest, entry skills, alias installer, docs, structure validator.
 - Knowledge skills and agents; `commerce-review` copied from the team's personal skill.
