@@ -19,6 +19,15 @@ claude plugin list
 ```
 Update: `claude plugin marketplace update company-internal && claude plugin update md-app-builder@company-internal`, then `/reload-plugins` or restart. Auto-update is off by default; enable it per marketplace in `/plugin`.
 
+### Install directly from this repo
+No team marketplace yet? The repo root is itself a marketplace named `md-app-builder-local` (note: not `company-internal`):
+```bash
+claude plugin marketplace add https://github.com/sharvilkrish/md-app-builder
+claude plugin install md-app-builder@md-app-builder-local --scope user
+```
+Update: `claude plugin marketplace update md-app-builder-local && claude plugin update md-app-builder@md-app-builder-local`.
+`@company-internal` works only after you create the team marketplace from `dist-marketplace/`.
+
 ## 3. Manual install (no team marketplace needed)
 Clone the plugin repository anywhere stable, e.g. `~/tools`:
 ```bash

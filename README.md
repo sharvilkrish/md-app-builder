@@ -36,6 +36,15 @@ See `docs/INSTALLATION.md`, `docs/CONTRIBUTING.md`.
 claude plugin marketplace add https://gitlab.example.com/team/md-app-builder-marketplace.git
 claude plugin install md-app-builder@company-internal --scope user
 ```
+### Install directly from this repo
+No team marketplace yet? The repo root is itself a marketplace named `md-app-builder-local` (note: not `company-internal`):
+```bash
+claude plugin marketplace add https://github.com/sharvilkrish/md-app-builder
+claude plugin install md-app-builder@md-app-builder-local --scope user
+```
+Update: `claude plugin marketplace update md-app-builder-local && claude plugin update md-app-builder@md-app-builder-local`.
+`@company-internal` works only after you create the team marketplace from `dist-marketplace/`.
+
 Install at **user (root) level** (`--scope user`), not per project. Manual install options (clone + local marketplace, or `--plugin-dir`): `docs/INSTALLATION.md`.
 Marketplace template: `dist-marketplace/`. Rollout steps: `docs/ROLLOUT.md`. Hooks/CI: `docs/CI-AND-HOOKS.md`.
 
