@@ -6,7 +6,8 @@ disable-model-invocation: true
 
 # aio CLI
 
-- Detect: `${CLAUDE_PLUGIN_ROOT}/scripts/aio-cli/detect.sh [subcommand…]` shows the installed version and real help.
+- **Commands come from `${CLAUDE_PLUGIN_ROOT}/skills/aio-cli/references/commands.md` first** (verified aio 11.2.0 incl. all `aio app db` commands, read-only vs state-changing). Never web-search for aio commands; do not run `--help` for anything listed there.
+- Detect (only for commands missing from the cheat sheet, or if `aio --version` is not 11.2.0): `${CLAUDE_PLUGIN_ROOT}/scripts/aio-cli/detect.sh [subcommand…]` shows the installed version and real help.
 - Redact: pipe output through `${CLAUDE_PLUGIN_ROOT}/scripts/aio-cli/redact.sh`.
 - Do not use commands that print credentials (e.g. dumping full config) unless redacted and necessary.
 - State-changing commands (deploy, undeploy, workspace/org/project selection, provisioning) need the user to see exactly what will run and confirm. Undeploy and DB provisioning always need explicit confirmation.
