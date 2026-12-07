@@ -1,6 +1,6 @@
 {
   "name": "md-app-builder",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Internal toolkit for Adobe Commerce App Builder development, QA, security and Exchange readiness",
   "author": { "name": "Sharvil" },
   "license": "UNLICENSED"

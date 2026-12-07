@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.0.1
 - QA/E2E runs now always produce an Allure report: `scripts/validation/run-with-allure.sh` runs Playwright/Vitest/Jest with the Allure adapter, generates `allure-report/`, keeps history for trends, archives each run, and opens it in the browser. `qa/QA-STRATEGY.md` documents what is covered and how.
 - `/md-aio-cmd` can switch an app between Console workspaces (e.g. Stage/B2B/Production) via `scripts/aio-cli/switch-workspace.sh`: status/list, dry run, confirmed switch with `.aio`/`.env` backup and verification.
 
