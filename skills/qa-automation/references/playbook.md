@@ -987,6 +987,11 @@ infrastructure.
 
 # 12. Allure reporting
 
+**Required.** Every QA run must generate and save an Allure report. Use
+`scripts/validation/run-with-allure.sh <project>` (plugin root), which runs the
+suite with the right adapter, generates `allure-report/`, preserves history,
+archives to `allure-archive/<timestamp>/` and opens the browser.
+
 Configure Allure Playwright if compatible with the installed Playwright
 version.
 

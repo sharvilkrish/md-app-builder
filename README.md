@@ -51,4 +51,6 @@ Marketplace template: `dist-marketplace/`. Rollout steps: `docs/ROLLOUT.md`. Hoo
 ## Skills
 Entry: `md-app-builder`, `md-aio-cmd`. Knowledge: `app-builder-architecture`, `commerce-configuration`, `commerce-review`, `common-framework`, `association-cache-recovery`. Operations: `app-generation`, `aio-cli`, `database-readonly`. Quality: `qa-automation`, `api-testing`, `vapt-testing`, `marketplace-readiness`.
 
+QA reports: QA/E2E runs go through `scripts/validation/run-with-allure.sh <project>`, which saves `allure-report/` and opens it in the browser (what is covered: `qa/QA-STRATEGY.md`).
+
 Framework and DB-guard tests: `npm install && npm test` (dev only).
