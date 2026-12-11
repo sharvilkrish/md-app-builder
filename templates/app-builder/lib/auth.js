@@ -15,10 +15,11 @@ export function verifyWebhookSignature(body, signature, secret) {
   return a.length === b.length && timingSafeEqual(a, b);
 }
 
-/** Actions must NOT set Access-Control-* headers (Runtime adds them). Enforce allowed origins in code. */
+/** Pure origin comparison. For storefront actions use `withStorefrontCors` (cors.js), which also sets the CORS headers. */
 export function isOriginAllowed(origin, allowed = []) {
   const norm = (o) => o.trim().replace(/\/+$/, "").toLowerCase();
   const list = allowed.map(norm).filter(Boolean);
-  if (!list.length || list.includes("*") || !origin) return true;
-  return list.includes(norm(origin));
+  if (!origin) return true; // not a browser
+  return list.length > 0 && list.includes(norm(origin)); // "*" is never a wildcard; no list = closed
 }
+

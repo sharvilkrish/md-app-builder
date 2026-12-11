@@ -19,3 +19,13 @@ runtimeManifest:
         everyHourRule:
           trigger: everyHour
           action: refresh-association-cache
+
+# Public storefront action (adapt). `web-custom-options: true` lets the action answer its own CORS preflight
+# (lib/cors.js withStorefrontCors); without it the platform adds narrower headers and the browser blocks the call.
+#   storefront-read:
+#     function: actions/storefront-read/index.js
+#     web: 'yes'
+#     web-custom-options: true
+#     runtime: nodejs:22
+#     inputs: { LOG_LEVEL: $LOG_LEVEL, TRACE_LOGGING: $TRACE_LOGGING, STOREFRONT_ORIGINS: $STOREFRONT_ORIGINS, TENANT_ID: $TENANT_ID }
+#     annotations: { require-adobe-auth: false, final: true, include-ims-credentials: true }

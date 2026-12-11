@@ -1,0 +1,53 @@
+{
+  "name": "@adobe/commerce-integration-starter-kit",
+  "version": "4.0.0",
+  "private": true,
+  "description": "To reduce the cost of integrating with Enterprise Resource Planning (ERP) solutions and to improve the reliability of real-time connections, Adobe is introducing an integration starter kit for back-office integrations using Adobe Developer App Builder.",
+  "license": "Apache-2.0",
+  "author": "Adobe Inc.",
+  "type": "module",
+  "imports": {
+    "#app.commerce.config": "./src/commerce-extensibility-1/.generated/app.commerce.config.js",
+    "#telemetry": "./src/telemetry.js",
+    "#lib/*": "./src/lib/*.js",
+    "#src/*": "./src/commerce-extensibility-1/actions/*.js"
+  },
+  "scripts": {
+    "code:format:fix": "biome format --write --no-errors-on-unmatched",
+    "code:lint:fix": "biome check --write --no-errors-on-unmatched --files-ignore-unknown=true",
+    "code:report": "biome ci --formatter-enabled=true --linter-enabled=true --assist-enabled=true --no-errors-on-unmatched",
+    "postinstall": "npx aio-commerce-lib-app hooks postinstall",
+    "prepare": "husky",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage"
+  },
+  "lint-staged": {
+    "*.{js,ts,cjs,mjs,d.cts,d.mts,jsx,tsx,json,jsonc,md}": [
+      "npm run code:lint:fix",
+      "npm run code:format:fix"
+    ],
+    "*": [
+      "biome check --no-errors-on-unmatched --files-ignore-unknown=true"
+    ]
+  },
+  "dependencies": {
+    "@adobe/aio-commerce-lib-app": "^2.0.0",
+    "@adobe/aio-commerce-sdk": "^2.0.0",
+    "@adobe/aio-lib-core-logging": "^3.0.2",
+    "@adobe/aio-lib-telemetry": "^1.0.0",
+    "ajv": "^8.16.0",
+    "graphql-request": "^7.1.2"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.10",
+    "@vitest/coverage-istanbul": "^5.0.0",
+    "@vitest/coverage-v8": "^5.0.0",
+    "husky": "9.1.7",
+    "lint-staged": "17.6.3",
+    "ultracite": "8.3.2",
+    "vitest": "^5.0.0"
+  },
+  "engines": {
+    "node": "^24.0.0"
+  }
+}
